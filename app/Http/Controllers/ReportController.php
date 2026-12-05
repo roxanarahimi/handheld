@@ -448,12 +448,46 @@ class ReportController extends Controller
 
     public function fix(Request $request)
     {
+        $storeIDs = Plant::orderBy('PlantID')
+            ->where(function ($query) {
+                $query->where('Name', 'LIKE', '%گرمدره%');
+//                    ->orWhere('Code', "1000");
+            })
+            ->whereHas('Address', function ($x) {
+                $x->where('Name', 'LIKE', '%گرمدره%')
+                    ->orWhere('Details', 'LIKE', "%گرمدره%");
 
-        $x = InventoryVoucher::where('InventoryVoucherID', '86794')
-            ->with('OrderItems')
-            ->first();
-        $data = InventoryVoucherResource::collection($x);
-        return $x;
+            })
+            ->whereNot(function ($query) {
+                $query->where('Name', 'LIKE', "%مارکتینگ%")
+                    ->orWhere('Name', 'LIKE', "%ضایعات%")
+                    ->orWhere('Name', 'LIKE', "%برگشتی%");
+            })
+            ->pluck('PlantID');
+
+        $dat = Assignment::
+        where('Number', 2)
+     ->where('State', 2)
+            ->where('Date', '>=', today()->subDays(1))
+            ->orderByDesc('AssignmentID')
+            ->whereIn('PlantRef', $storeIDs)
+//                ->has('AssignmentDeliveryItem', '=', 1)
+            ->whereHas('AssignmentDeliveryItem', function ($q) {
+                $q->whereHas('Order', function ($t) {
+                    $t->where('Date', '>=', today()->subDays(1))
+                        ->where('FiscalYearRef', 1406)
+                        ->where('InventoryRef', 1)
+                        ->whereHas('OrderItems', function ($b) {
+                            $b->whereHas('ProductGroupMember', function ($k) {
+                                $k->where('GroupRef','334');
+                            });
+                            $b->havingRaw('SUM(Quantity) >= ?', [100]);
+                        });
+//                            ->where('State', 2);
+                });
+            })
+            ->get();
+        return $dat;
 
 
         $rrr = DB::table('remittances')

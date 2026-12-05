@@ -35,7 +35,6 @@ class InventoryVoucherResource extends JsonResource
             "Type" => $type,
             'Sum' => $this->OrderItems->sum('Quantity'),
 
-
             "CreationDate" => $this->CreationDate,
             "DeliveryDate" => $this->CreationDate,
             "OrderItems" => InventoryVoucherItemResource::collection($this->OrderItems),

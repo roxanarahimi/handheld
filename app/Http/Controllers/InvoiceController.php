@@ -199,7 +199,7 @@ class InvoiceController extends Controller
         if (!$x){
             return response('Not Found', 404);
         }
-        return response(InventoryVoucherResource::collection($x), 200);
+        return response($x, 200);
 
     }
     public function makeInventoryVoucher(Request $request)
