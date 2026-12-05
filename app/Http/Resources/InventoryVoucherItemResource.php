@@ -23,8 +23,9 @@ class InventoryVoucherItemResource extends JsonResource
             "Quantity" => $this->Quantity,
             "PartUnit" => [
                 $this->PartUnit->Name,
+//                (int)$this->PartUnit->DSRatio,
             ],
-            "Created_At" => $this->Created_At,
+            "Created_At" => $this->Quantity,
         ];
     }
 }
