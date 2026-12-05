@@ -449,10 +449,13 @@ class ReportController extends Controller
     public function fix(Request $request)
     {
 
-        $x = InventoryVoucher::where('InventoryVoucherID', '321009')
+        $x = InventoryVoucher::where('InventoryVoucherID', '86794')
             ->with('OrderItems')
             ->first();
+        $data = InventoryVoucherResource::collection($x);
         return $x;
+
+
         $rrr = DB::table('remittances')
             ->select('OrderID', DB::raw('COUNT(*) as count'))
             ->groupBy('OrderID')
